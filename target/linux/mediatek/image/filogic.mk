@@ -1004,7 +1004,7 @@ define Device/bo_rt622-g31-g2
   DEVICE_MODEL := RT622-G31-G2
   DEVICE_DTS := mt7981b-bo-rt622-g31-g2
   DEVICE_DTS_DIR := ../dts
-  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware luci luci-ssl luci-i18n-base-ru
   KERNEL_LOADADDR := 0x48080000
   # fit-with-netgear-top-level-rootfs-node is needed for top-level /rootfs node, which the
   # OEM U-Boot verifies at every boot.
