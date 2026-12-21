@@ -48,10 +48,20 @@ jobs:
             rsync swig unzip zlib1g-dev file wget \
             python3-pyelftools
 
-      - name: Update and install feeds
+      
+      - name: Update feeds and check packages
         run: |
           ./scripts/feeds update -a
-          ./scripts/feeds install -a
+
+          echo "===== LUCI PACKAGES ====="
+          ./scripts/feeds list -r | grep -Ei 'luci|firewall' || true
+
+          echo "===== SING-BOX ====="
+          ./scripts/feeds list -r | grep -i sing-box || true
+
+          echo "===== FIREWALL RU SOURCE ====="
+          grep -R -n "luci-i18n-firewall-ru" feeds/ 2>/dev/null || true
+
 
       - name: Generate configuration
         run: |
